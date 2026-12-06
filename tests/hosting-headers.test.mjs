@@ -46,6 +46,8 @@ test('CSP hashes inline scripts without granting unsafe-inline or third-party ac
   assert.ok(headers.includes("frame-ancestors 'none'"));
   assert.ok(headers.includes('X-Content-Type-Options'));
   assert.ok(headers.includes('Referrer-Policy'));
+  assert.ok(headers.includes('"Strict-Transport-Security":"max-age=31536000"'));
+  assert.ok(headers.includes('"Cross-Origin-Opener-Policy":"same-origin"'));
   assert.ok(!headers.includes('add_header'));
   assert.ok(!headers.includes('unsafe-inline'));
   assert.ok(!headers.includes('https://'));

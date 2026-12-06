@@ -1801,6 +1801,8 @@ Property requirement:
 
 Baseline isolated actual CSP/MIME/404/cache/health HTTP observed. Forbidden effects: Disable CSRF/security, blanket fallback, unapproved CDN purge/credentials, HSTS before TLS policy verified.
 
+HSTS (`max-age=31536000`, no `includeSubDomains` or `preload`) is set on every response from 6 December 2026, with owner approval, after the Coolify HTTPS deploy of main.
+
 ### Exact files and changes
 
 | Existing/new path                                                                         | Required exports/fields/configuration                                                                                                                                            | Generated/hand-authored rule                                                  |
