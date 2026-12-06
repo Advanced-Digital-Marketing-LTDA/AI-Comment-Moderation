@@ -11,7 +11,9 @@ test('Coolify runs the locked Astro standalone Node server as nonroot', async ()
   assert.match(docker, /USER node/);
   assert.match(docker, /EXPOSE 8080/);
   assert.match(docker, /HEALTHCHECK/);
-  assert.match(docker, /CMD \["node", "\.\/dist\/server\/entry\.mjs"\]/);
+  assert.match(docker, /CMD \["node", "\.\/scripts\/serve\.mjs"\]/);
+  assert.match(docker, /COPY --from=build \/app\/scripts\/serve\.mjs/);
+  assert.match(docker, /COPY --from=build \/app\/src\/lib\/hosting-headers\.mjs/);
   assert.doesNotMatch(docker, /nginx|astro preview|COPY.*\.env/);
 });
 

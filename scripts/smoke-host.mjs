@@ -77,6 +77,12 @@ if (scripts.length) {
   assert.ok(asset.headers.get('content-type')?.includes('javascript'));
   assert.ok(asset.headers.get('cache-control')?.includes('immutable'));
 }
+for (const response of [root, await get('/favicon.svg')]) {
+  assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(response.headers.get('strict-transport-security'), 'max-age=31536000');
+  assert.equal(response.headers.get('cross-origin-opener-policy'), 'same-origin');
+  assert.equal(response.headers.get('x-frame-options'), 'DENY');
+}
 console.log(
   'Local standalone Node smoke passed: source/artifact identity, root/assets/health, real 404, CSP/headers and preview indexing',
 );
