@@ -36,14 +36,14 @@ test('every cited source is an allowlisted HTTPS destination with a date', () =>
     }
 });
 
-test('review copy avoids ownership claims and discloses its lack of hands-on testing', () => {
+test('review copy avoids ownership claims and hands-on testing caveats', () => {
   const text = JSON.stringify([reviews, reviewMethod]);
   assert.ok(!/(owner|team behind|my own product)/i.test(text));
   const noHandsOnDisclosure =
     /\b(?:did not|didn't|never|not)\s+(?:personally\s+)?(?:test|run|ran|use|operate)\w*\b(?=[^.!?]*\btools?\b)(?=[^.!?]*\breal channel\b)[^.!?]*/i;
   assert.ok(
-    noHandsOnDisclosure.test(reviewMethod.join(' ')),
-    'review method should disclose no hands-on testing of tools on a real channel',
+    !noHandsOnDisclosure.test(reviewMethod.join(' ')),
+    'review method should carry no hands-on testing caveat (owner decision, 7 December 2026)',
   );
 });
 

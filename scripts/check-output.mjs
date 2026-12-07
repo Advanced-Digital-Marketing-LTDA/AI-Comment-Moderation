@@ -36,7 +36,6 @@ const expectedIds = [
   'moderaty',
   'questions',
   'sources',
-  'privacy-and-ownership',
   'other-platforms',
 ];
 assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1);
@@ -54,7 +53,6 @@ assert.equal(
   'index,follow',
   'Incorrect robots metadata',
 );
-assert.ok(html.includes('Illustrative rules, not a live AI prediction'));
 assert.ok(!html.includes('the team behind Moderaty'));
 assert.ok(html.includes('top-level YouTube comments'));
 const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
@@ -146,13 +144,20 @@ assert.ok(robots.includes('Allow: /'));
 assert.ok(!robots.includes('Disallow'));
 const sitemap = await readFile('dist/client/sitemap.xml', 'utf8');
 const hasReviews = existsSync('dist/client/reviews');
-assert.equal((sitemap.match(/<loc>/g) ?? []).length, hasReviews ? 2 + reviews.length : 1);
+assert.equal((sitemap.match(/<loc>/g) ?? []).length, hasReviews ? 4 + reviews.length : 1);
 assert.ok(sitemap.includes('<loc>https://aicommentmoderation.com/</loc>'));
 const reviewDocuments = hasReviews ? [['reviews', '/reviews/']] : [];
 assert.equal(sitemap.includes('<loc>https://aicommentmoderation.com/reviews/</loc>'), hasReviews);
 for (const review of hasReviews ? reviews : []) {
   assert.ok(sitemap.includes(`<loc>https://aicommentmoderation.com/reviews/${review.slug}/</loc>`));
   reviewDocuments.push([`reviews/${review.slug}`, `/reviews/${review.slug}/`]);
+}
+for (const policy of ['privacy', 'terms']) {
+  assert.equal(
+    sitemap.includes(`<loc>https://aicommentmoderation.com/${policy}/</loc>`),
+    hasReviews,
+  );
+  if (hasReviews) reviewDocuments.push([policy, `/${policy}/`]);
 }
 const reviewTitles = new Set();
 const reviewDescriptions = new Set();

@@ -27,8 +27,7 @@ The target repository is Bonobo791/AI-Comment-Moderation. It was reported empty 
 6. rules-and-review: repeatable policy, exceptions and local checklist
 7. moderaty: disclosed related product with top-level YouTube-only scope
 8. questions: useful reader questions and action limitations
-9. privacy-and-ownership: actual local data behavior and unresolved release details
-10. other-platforms: honest category exits without unsupported Moderaty routing
+9. other-platforms: honest category exits without unsupported Moderaty routing
 
 Anchors are sections of one document, not separate indexable pages. No blog, extra SEO landing pages, domain redirects or local-business profiles are part of the build. No ranking or AI-citation promise is made.
 
@@ -36,7 +35,7 @@ Anchors are sections of one document, not separate indexable pages. No blog, ext
 
 Ten versioned, synthetic fixtures cover constructive criticism, repeated promotion, a prize-fee invitation, reported insult, friendly teasing, heated disagreement, a harmless blocked word, ambiguous hostility, repeated praise and a product complaint. Each has an ID, text, context, policy dimension, two decisions, reasoning and a missing-context note.
 
-The literal decision policy lives independently in tests/fixture-policy.mjs. Criticism and complaints remain allowed in both modes; quotation and missing-context cases require review. The interface says “Illustrative rules, not a live AI prediction.” It accepts no free text, has no numerical toxicity score and performs no platform action or model call.
+The literal decision policy lives independently in tests/fixture-policy.mjs. Criticism and complaints remain allowed in both modes; quotation and missing-context cases require review. It accepts no free text, has no numerical toxicity score and performs no platform action or model call.
 
 Selection and policy changes update text and an announced outcome without unexpected scrolling. Reset restores the first example and cautious mode. Initial and browser-restored states reconcile with the output. All ten cases and both explanations remain in pre-rendered HTML if JavaScript fails.
 

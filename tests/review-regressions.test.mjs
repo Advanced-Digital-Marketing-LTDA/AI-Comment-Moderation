@@ -37,7 +37,6 @@ const anchors = [
   'moderaty',
   'questions',
   'sources',
-  'privacy-and-ownership',
   'other-platforms',
 ];
 const escape = (value) =>
