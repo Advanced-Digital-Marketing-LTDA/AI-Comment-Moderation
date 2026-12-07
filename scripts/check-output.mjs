@@ -152,11 +152,13 @@ for (const review of hasReviews ? reviews : []) {
   assert.ok(sitemap.includes(`<loc>https://aicommentmoderation.com/reviews/${review.slug}/</loc>`));
   reviewDocuments.push([`reviews/${review.slug}`, `/reviews/${review.slug}/`]);
 }
-for (const policy of ['privacy', 'terms'])
+for (const policy of ['privacy', 'terms']) {
   assert.equal(
     sitemap.includes(`<loc>https://aicommentmoderation.com/${policy}/</loc>`),
     hasReviews,
   );
+  if (hasReviews) reviewDocuments.push([policy, `/${policy}/`]);
+}
 const reviewTitles = new Set();
 const reviewDescriptions = new Set();
 for (const [dir, path] of reviewDocuments) {
