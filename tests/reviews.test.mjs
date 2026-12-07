@@ -36,9 +36,15 @@ test('every cited source is an allowlisted HTTPS destination with a date', () =>
     }
 });
 
-test('review copy avoids ownership claims', () => {
+test('review copy avoids ownership claims and hands-on testing caveats', () => {
   const text = JSON.stringify([reviews, reviewMethod]);
   assert.ok(!/(owner|team behind|my own product)/i.test(text));
+  const noHandsOnDisclosure =
+    /\b(?:did not|didn't|never|not)\s+(?:personally\s+)?(?:test|run|ran|use|operate)\w*\b(?=[^.!?]*\btools?\b)(?=[^.!?]*\breal channel\b)[^.!?]*/i;
+  assert.ok(
+    !noHandsOnDisclosure.test(reviewMethod.join(' ')),
+    'review method should carry no hands-on testing caveat (owner decision, 7 December 2026)',
+  );
 });
 
 test('YouTube support status and feature limits stay qualified where primary evidence is missing', () => {
