@@ -47,10 +47,8 @@ const jumpLinks = [
     <h1>{review.name} review: pricing, YouTube support and limits</h1>
     <p class="hero-intro">{review.tagline}</p>
     <p class="small quiet">
-      Source-based review, checked <time datetime={reviewedIso}>{reviewedOn}</time>. I did not run
-      this tool on a real channel.
+      Source-based review, checked <time datetime={reviewedIso}>{reviewedOn}</time>.
     </p>
-    {review.disclosure && <p class="note">{review.disclosure}</p>}
 
     <dl class="review-facts">
       <div>
@@ -131,7 +129,6 @@ const jumpLinks = [
           <li>{item}</li>
         ))}
       </ul>
-      {review.caveat && <p class="small quiet">{review.caveat}</p>}
       <h3>What it does not cover</h3>
       <ul>
         {details.notCovered.map((item) => (

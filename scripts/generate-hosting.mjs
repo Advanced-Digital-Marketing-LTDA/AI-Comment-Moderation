@@ -10,7 +10,7 @@ if (!html.includes('My reviews of AI comment moderation tools'))
   throw new Error('Cannot prepare hosting without the expected built guide');
 // A build without the reviews directory is rejected later by check-output's sitemap count.
 const reviewPaths = existsSync('dist/client/reviews')
-  ? ['/reviews', ...reviews.map((review) => `/reviews/${review.slug}`)]
+  ? ['/reviews', ...reviews.map((review) => `/reviews/${review.slug}`), '/privacy', '/terms']
   : [];
 const reviewPages = await Promise.all(
   reviewPaths.map((path) => readFile(`dist/client${path}/index.html`, 'utf8')),

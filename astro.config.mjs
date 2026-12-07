@@ -35,13 +35,17 @@ export default defineConfig({
           for (const [original, pattern] of [
             ['/reviews', '^\\/reviews(?:\\/(?:index\\.html)?)?$'],
             ['/reviews/[slug]', '^\\/reviews\\/([^/]+?)(?:\\/(?:index\\.html)?)?$'],
+            ['/privacy', '^\\/privacy(?:\\/(?:index\\.html)?)?$'],
+            ['/terms', '^\\/terms(?:\\/(?:index\\.html)?)?$'],
           ]) {
             const route = manifest.routes.find(({ routeData }) => routeData.route === original);
             if (!route) throw new Error(`Missing prerendered route: ${original}`);
             route.routeData.pattern = pattern;
           }
           manifest.assets = manifest.assets.filter(
-            (path) => !/^\/reviews(?:\/[^/]+)?\/index\.html$/.test(path),
+            (path) =>
+              !/^\/reviews(?:\/[^/]+)?\/index\.html$/.test(path) &&
+              !/^\/(?:privacy|terms)\/index\.html$/.test(path),
           );
         },
       },

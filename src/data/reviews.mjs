@@ -3,8 +3,6 @@ export const reviewedOn = '27 October 2026';
 export const reviewMethod = [
   'I checked vendor pages where I could and recent write-ups by others. A competitor roundup alone does not confirm a tool’s YouTube support.',
   'I prioritize sources published or updated in the last six months. I label undated or older sources and keep claims unconfirmed when first-party evidence is missing.',
-  'I did not test these tools on a real channel. Accuracy figures remain the reviewers’ tests or vendor claims.',
-  'Prices change. Check the vendor’s page before you decide.',
 ];
 
 const spikerzRoundup = {
@@ -60,8 +58,6 @@ export const reviews = [
       'Classification credits do not roll over.',
       'Deleted comments cannot be restored through Moderaty.',
     ],
-    disclosure:
-      'I review Moderaty as one tool among others, from its public pages only, the same way as every other tool here.',
     sources: [
       {
         label: 'Moderaty pricing page',
@@ -102,8 +98,6 @@ export const reviews = [
       },
       spikerzRoundup,
     ],
-    caveat:
-      'The accuracy figures in the ReviewNexa piece (94% spam, 88% intent, 91% sentiment) come from that reviewer’s own tests. The Spikerz roundup is written by a competitor.',
   },
   {
     slug: 'replient',
@@ -130,7 +124,6 @@ export const reviews = [
       },
       replientComparison,
     ],
-    caveat: 'Both sources are the vendor’s own marketing.',
   },
   {
     slug: 'spikerz',
@@ -146,8 +139,6 @@ export const reviews = [
     buying: 'Sales call',
     limits: ['No public pricing, so you cannot compare cost before a sales call.'],
     sources: [spikerzCommentCleanerGuide, spikerzRoundup],
-    caveat:
-      'Spikerz’s own roundup also ranks competitors; its real-time and language claims are not used here to describe YouTube support.',
   },
   {
     slug: 'respondology',
@@ -215,8 +206,6 @@ export const reviews = [
         date: 'undated, read 15 Oct 2026',
       },
     ],
-    caveat:
-      'Earlier roundups quoted EUR prices and a $27 entry plan. Neither matches NapoleonCat’s own current pages.',
   },
   {
     slug: 'swat-io',
@@ -232,8 +221,6 @@ export const reviews = [
     buying: 'Published plans',
     limits: ['Moderation is one part of a broader suite, not the main product.'],
     sources: [replientComparison, spikerzRoundup],
-    caveat:
-      'Both sources are written by competitors, and I did not check Swat.io’s own pricing page.',
   },
   {
     slug: 'conversario',
@@ -247,8 +234,6 @@ export const reviews = [
     bestFor: 'Not assessed for YouTube moderation.',
     limits: ['YouTube compatibility, features, and pricing need confirmation from Conversario.'],
     sources: [replientComparison],
-    caveat:
-      'The comparison page is written by a competitor. Conversario’s current product overview does not confirm YouTube support or the listed feature claims.',
   },
   {
     slug: 'bodyguard-ai',
@@ -276,8 +261,6 @@ export const reviews = [
       },
       bodyguardHelpCenter,
     ],
-    caveat:
-      'The contextual AI and human-review description comes from a vendor-written roundup. The YouTube comment surfaces and action limits above come from Bodyguard’s help center.',
   },
   {
     slug: 'commentmod',
@@ -293,8 +276,6 @@ export const reviews = [
       'I could not verify YouTube compatibility, features, or pricing from current first-party pages on 27 October 2026.',
     ],
     sources: [spikerzRoundup],
-    caveat:
-      'A competitor’s roundup is not enough to confirm the disputed claims. I am holding them pending current first-party evidence.',
   },
 ];
 

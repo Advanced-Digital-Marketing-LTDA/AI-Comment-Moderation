@@ -1,7 +1,7 @@
 export const page = {
   title: 'Best AI Comment Moderation Tools for YouTube: Reviews and Prices',
   description:
-    "I compared 10 AI comment moderation tools on YouTube support, price and limits, from vendor pages and dated write-ups. I haven't run them on a real channel.",
+    'I compared 10 AI comment moderation tools on YouTube support, price and limits, from vendor pages and dated write-ups.',
   heading: 'AI comment moderation tools, reviewed for YouTube creators',
   reviewed: '27 October 2026',
 };
@@ -11,11 +11,6 @@ export const questions = [
     question: 'What is AI comment moderation?',
     answer:
       'It uses a model to classify comment content against safety categories or a community policy. You still need rules for the action, a platform integration and a way for people to review uncertain decisions.',
-  },
-  {
-    question: 'Does this site analyze my comments?',
-    answer:
-      'No. My explorer uses ten fictional presets and fixed local rules. It does not run a live model, accept pasted comments, connect an account or change your channel.',
   },
   {
     question: 'Does YouTube already use AI?',
