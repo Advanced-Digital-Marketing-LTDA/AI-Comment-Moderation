@@ -14,7 +14,7 @@ The workflow chooser covers YouTube, social platforms, websites/CMSs and API-bas
 
 - One responsive guide with section navigation, FAQs, sources and ownership/privacy information
 - Fictional examples, the workflow chooser, review checklist and print styles
-- Canonical metadata, robots.txt, a single-URL sitemap, social assets and a real 404 page
+- Canonical metadata, robots.txt, a sitemap of every page, llms.txt, social assets and a real 404 page
 - A Dockerfile and nonroot standalone Astro/Node server with security headers, a health check and an artifact identity marker
 - Unit tests, fast-check properties, deliberate-fault checks, compiled-DOM tests, Playwright/axe browser checks and container CI
 - Development, hosting, release, data-lifecycle and template-provenance documentation in [docs/](docs/)

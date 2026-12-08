@@ -159,6 +159,10 @@ for (const policy of ['privacy', 'terms']) {
   );
   if (hasReviews) reviewDocuments.push([policy, `/${policy}/`]);
 }
+const llms = await readFile('dist/client/llms.txt', 'utf8');
+assert.ok(llms.startsWith('# AI Comment Moderation\n'), 'llms.txt needs the site name as its H1');
+for (const loc of sitemap.match(/<loc>[^<]+<\/loc>/g) ?? [])
+  assert.ok(llms.includes(`](${loc.slice(5, -6)})`), `llms.txt is missing ${loc}`);
 const reviewTitles = new Set();
 const reviewDescriptions = new Set();
 for (const [dir, path] of reviewDocuments) {

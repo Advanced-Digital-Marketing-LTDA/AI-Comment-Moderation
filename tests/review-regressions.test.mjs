@@ -66,6 +66,10 @@ async function checkOutput(html) {
       join(dir, 'dist/client/sitemap.xml'),
       '<loc>https://aicommentmoderation.com/</loc>',
     );
+    await writeFile(
+      join(dir, 'dist/client/llms.txt'),
+      '# AI Comment Moderation\n\n- [Guide](https://aicommentmoderation.com/)\n',
+    );
     return spawnSync(process.execPath, [resolve('scripts/check-output.mjs')], {
       cwd: dir,
       encoding: 'utf8',
