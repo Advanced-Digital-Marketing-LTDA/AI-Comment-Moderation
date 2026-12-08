@@ -52,7 +52,10 @@ function guide(examples) {
   const reviewLinks = reviews.map((review) => `<a href="/reviews/${review.slug}/"></a>`).join('');
   return `<html><head><title>Best AI Comment Moderation Tools for YouTube: Reviews and Prices</title><link rel="canonical" href="https://aicommentmoderation.com/"><meta name="robots" content="index,follow"></head><body><h1>My reviews of AI comment moderation tools</h1><div class="hero-visual" role="group"></div><span id="checklist-count" hidden></span><button id="reset-checklist" hidden></button><p>Illustrative rules, not a live AI prediction; My reviews of AI comment moderation tools; top-level YouTube comments</p>${sections}${reviewLinks}<select>${options}</select><details class="all-examples"><div class="static-example-grid">${examples}</div></details></body></html>`;
 }
-async function checkOutput(html) {
+async function checkOutput(
+  html,
+  llms = '# AI Comment Moderation\n\n- [Guide](https://aicommentmoderation.com/)\n',
+) {
   const dir = await mkdtemp(join(tmpdir(), 'aicm-output-review-'));
   try {
     await mkdir(join(dir, 'dist/client'), { recursive: true });
@@ -66,6 +69,7 @@ async function checkOutput(html) {
       join(dir, 'dist/client/sitemap.xml'),
       '<loc>https://aicommentmoderation.com/</loc>',
     );
+    await writeFile(join(dir, 'dist/client/llms.txt'), llms);
     return spawnSync(process.execPath, [resolve('scripts/check-output.mjs')], {
       cwd: dir,
       encoding: 'utf8',
@@ -83,6 +87,26 @@ test('built-output fixture coverage accepts complete prerendered examples', asyn
   const run = await checkOutput(guide(scenarios.map(example).join('')));
   assert.equal(run.status, 0, run.stderr);
 });
+for (const [name, llms, message] of [
+  ['a wrong H1', '# Wrong\n\n- [Guide](https://aicommentmoderation.com/)\n', /site name as its H1/],
+  ['a missing page link', '# AI Comment Moderation\n', /links must match the sitemap/],
+  [
+    'a link that is not in the sitemap',
+    '# AI Comment Moderation\n\n- [Guide](https://aicommentmoderation.com/)\n- [Old](https://aicommentmoderation.com/old/)\n',
+    /links must match the sitemap/,
+  ],
+  [
+    'an undefined value',
+    '# AI Comment Moderation\n\n> undefined\n\n- [Guide](https://aicommentmoderation.com/)\n',
+    /undefined value/,
+  ],
+]) {
+  test(`built-output llms.txt check rejects ${name}`, async () => {
+    const run = await checkOutput(guide(scenarios.map(example).join('')), llms);
+    assert.notEqual(run.status, 0, run.stdout);
+    assert.match(run.stderr, message);
+  });
+}
 test('built-output fixture coverage rejects a missing article even when its option ID remains', async () => {
   const run = await checkOutput(guide(scenarios.slice(1).map(example).join('')));
   assert.notEqual(run.status, 0, run.stdout);
