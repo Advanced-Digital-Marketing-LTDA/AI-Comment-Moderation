@@ -163,8 +163,12 @@ const llms = await readFile('dist/client/llms.txt', 'utf8');
 assert.ok(llms.startsWith('# AI Comment Moderation\n'), 'llms.txt needs the site name as its H1');
 assert.ok(!llms.includes('undefined'), 'llms.txt has an undefined value');
 assert.deepEqual(
-  [...llms.matchAll(/^- \[[^\]]+\]\(([^)]+)\)/gm)].map((match) => match[1]).sort(),
-  [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]).sort(),
+  [...llms.matchAll(/^- \[[^\]]+\]\(([^)]+)\)/gm)]
+    .map((match) => match[1])
+    .sort((a, b) => a.localeCompare(b)),
+  [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map((match) => match[1])
+    .sort((a, b) => a.localeCompare(b)),
   'llms.txt links must match the sitemap',
 );
 const reviewTitles = new Set();
