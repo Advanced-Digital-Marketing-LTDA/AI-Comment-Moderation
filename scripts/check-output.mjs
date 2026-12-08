@@ -161,8 +161,12 @@ for (const policy of ['privacy', 'terms']) {
 }
 const llms = await readFile('dist/client/llms.txt', 'utf8');
 assert.ok(llms.startsWith('# AI Comment Moderation\n'), 'llms.txt needs the site name as its H1');
-for (const loc of sitemap.match(/<loc>[^<]+<\/loc>/g) ?? [])
-  assert.ok(llms.includes(`](${loc.slice(5, -6)})`), `llms.txt is missing ${loc}`);
+assert.ok(!llms.includes('undefined'), 'llms.txt has an undefined value');
+assert.deepEqual(
+  [...llms.matchAll(/^- \[[^\]]+\]\(([^)]+)\)/gm)].map((match) => match[1]).sort(),
+  [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]).sort(),
+  'llms.txt links must match the sitemap',
+);
 const reviewTitles = new Set();
 const reviewDescriptions = new Set();
 for (const [dir, path] of reviewDocuments) {
