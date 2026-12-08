@@ -18,6 +18,7 @@ export const EXTERNAL_HOSTS = new Set([
   'beyondcomments.io',
   'napoleoncat.com',
   'meetalto.ai',
+  'advanceddigitalmarketingltda.com',
 ]);
 
 /** @param {{ SITE_URL?: string }} env */
