@@ -24,7 +24,7 @@ export const questions = [
     answer:
       'Moderaty documents top-level YouTube comments. Replies, YouTube live chat, Instagram, Facebook, TikTok, website comments and a general-purpose API are outside that documented scope. YouTube provides separate tools for live-chat moderation.',
     source:
-      'https://github.com/Bonobo791/Moderaty/blob/89ffd992497ad2d3cf879cde6daf42931e6cb656/PRODUCT.md',
+      'https://github.com/Advanced-Digital-Marketing-LTDA/Moderaty/blob/89ffd992497ad2d3cf879cde6daf42931e6cb656/PRODUCT.md',
     sourceLabel: 'Moderaty’s documented scope',
     relatedSource: 'https://support.google.com/youtube/answer/9826490?hl=en',
     relatedSourceLabel: 'YouTube’s live-chat moderation guide',

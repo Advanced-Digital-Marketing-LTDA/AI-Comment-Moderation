@@ -26,8 +26,8 @@ const jumpLinks = [
 ---
 
 <BaseLayout
-  title={`${review.name} Review: Comment Moderation, YouTube Support and Limits`}
-  description={`My source-based review of ${review.name}: YouTube support status, pricing, moderation scope and limits. ${review.tagline} Checked ${reviewedOn}.`}
+  title={`${review.name} Review: YouTube Support, Pricing and Limits`}
+  description={`A source-based review of ${review.name} for YouTube creators: YouTube support status, pricing, moderation scope and limits. Checked ${reviewedOn}.`}
   path={`/reviews/${review.slug}/`}
   socialImage="/review-social-card.png"
   socialImageAlt="AI Comment Moderation tool reviews: source-based reviews, support and limits"
@@ -159,7 +159,7 @@ const jumpLinks = [
       <ul>
         {review.sources.map((source) => (
           <li>
-            <a href={source.url} rel="noopener noreferrer">
+            <a href={source.url} target="_blank" rel="noopener noreferrer">
               {source.label}
             </a>
             , {source.date}
