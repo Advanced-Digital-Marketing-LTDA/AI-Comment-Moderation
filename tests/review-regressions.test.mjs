@@ -7,12 +7,26 @@ import { spawnSync } from 'node:child_process';
 import { scenarios } from '../src/data/scenarios.mjs';
 import { reviews } from '../src/data/reviews.mjs';
 
-test('Astro npm commands use a portable Node launcher instead of shell environment assignments', async () => {
+test('Astro npm commands call the Astro CLI with telemetry disabled instead of shell environment assignments', async () => {
   const { scripts } = JSON.parse(await readFile('package.json', 'utf8'));
   for (const command of ['dev', 'check', 'build', 'preview']) {
-    assert.ok(scripts[command].startsWith(`node scripts/astro.mjs ${command}`), command);
+    assert.ok(
+      scripts[command].startsWith(
+        `node --env-file=astro.env node_modules/astro/bin/astro.mjs ${command}`,
+      ),
+      command,
+    );
     assert.doesNotMatch(scripts[command], /(?:^|\s)[A-Z_]+=/, command);
   }
+  assert.ok(
+    scripts.build.endsWith(
+      ' && node --env-file-if-exists=.env scripts/generate-hosting.mjs && node --env-file-if-exists=.env scripts/check-output.mjs',
+    ),
+  );
+  const { parseEnv } = await import('node:util');
+  assert.deepEqual(parseEnv(await readFile('astro.env', 'utf8')), {
+    ASTRO_TELEMETRY_DISABLED: '1',
+  });
 });
 
 test('the canonical origin rejects an explicit default port rather than silently normalizing it', async () => {
