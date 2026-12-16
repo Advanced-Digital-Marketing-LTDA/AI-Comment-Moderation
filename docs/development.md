@@ -11,7 +11,7 @@ npm ci
 npm run dev -- --port 4321
 ```
 
-The Astro npm scripts run the Astro CLI with `node --env-file=astro.env`, which sets ASTRO_TELEMETRY_DISABLED=1 without shell-specific environment assignments. astro.config.mjs loads an optional `.env`. `npm run build` runs `astro build`, then scripts/generate-hosting.mjs and scripts/check-output.mjs (both with an optional `.env`), and stops at the first failing stage. `npm run preview` serves the built output on loopback; `npm start` runs the production Node server (port 8080 by default).
+The Astro npm scripts run the Astro CLI with `node --env-file=astro.env`, which sets ASTRO_TELEMETRY_DISABLED=1 without shell-specific environment assignments unless the environment already sets it; a value already set in the environment wins. astro.config.mjs loads an optional `.env`. `npm run build` runs `astro build`, then scripts/generate-hosting.mjs and scripts/check-output.mjs (both with an optional `.env`), and stops at the first failing stage. `npm run preview` serves the built output on loopback; `npm start` runs the production Node server (port 8080 by default).
 
 The ordinary `npm test` suite includes deterministic tests and four real fast-check properties. `test:dom` checks the compiled browser scripts against a DOM implementation and creates a self-contained preview at `deliverables/AICommentModeration-preview.html`. Open that HTML file in a browser to inspect the guide without a server. It includes all styles/scripts and remains noindex.
 
