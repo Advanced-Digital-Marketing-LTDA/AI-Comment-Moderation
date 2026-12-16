@@ -15,17 +15,29 @@ test('the lint gate includes both operational TypeScript routes', async () => {
   }
 });
 
-async function launcher() {
-  assert.ok(existsSync('scripts/run-mutation.mjs'), 'Portable mutation launcher is missing');
-  return import('../scripts/run-mutation.mjs');
-}
-
-test('mutation dependencies and scripts use exact official versions and the portable launcher', async () => {
+test('mutation dependencies and scripts use exact official versions and keep the property controls', async () => {
   const manifest = await readJson('package.json');
   assert.equal(manifest.devDependencies['@stryker-mutator/core'], '10.0.0');
   assert.equal(manifest.devDependencies['@stryker-mutator/tap-runner'], '10.0.0');
-  assert.equal(manifest.scripts['test:mutation'], 'node scripts/run-mutation.mjs');
-  assert.equal(manifest.scripts['test:mutation:dry'], 'node scripts/run-mutation.mjs --dry-run');
+  const stryker =
+    'node --env-file=stryker.env node_modules/@stryker-mutator/core/bin/stryker.js run stryker.config.json';
+  for (const [name, suffix] of [
+    ['test:mutation', ''],
+    ['test:mutation:dry', ' --dryRunOnly'],
+  ]) {
+    const script = manifest.scripts[name];
+    assert.match(
+      script,
+      /^node -e ".*process\.env\.FC_PATH !== undefined.*process\.exit\(1\).*" && /,
+      name,
+    );
+    assert.ok(script.endsWith(` && ${stryker}${suffix}`), name);
+  }
+  const { parseEnv } = await import('node:util');
+  assert.deepEqual(parseEnv(await readFile('stryker.env', 'utf8')), {
+    FC_SEED: '20261006',
+    FC_NUM_RUNS: '100',
+  });
 });
 
 test('mutation scope includes both real policy modules and all independent policy properties', async () => {
@@ -71,41 +83,4 @@ test('mutation scope includes both real policy modules and all independent polic
       config.ignorePatterns.includes(generated),
       `${generated} must stay outside the sandbox`,
     );
-});
-
-test('mutation launcher sets deterministic defaults and uses the known Stryker Node executable', async () => {
-  const { mutationPlan, runCommands } = await launcher();
-  const runner = await import('../scripts/astro.mjs');
-  assert.equal(runCommands, runner.runCommands);
-  const env = { PATH: process.env.PATH, PRESERVED_VALUE: 'space ; $(literal) ü' };
-  const plan = mutationPlan([], env);
-  assert.deepEqual(env, { PATH: process.env.PATH, PRESERVED_VALUE: 'space ; $(literal) ü' });
-  assert.deepEqual(plan.env, { ...env, FC_SEED: '20261006', FC_NUM_RUNS: '100' });
-  assert.equal(plan.steps.length, 1);
-  assert.equal(plan.steps[0][0], process.execPath);
-  assert.match(plan.steps[0][1], /@stryker-mutator[/\\]core[/\\]bin[/\\]stryker\.js$/);
-  assert.deepEqual(plan.steps[0].slice(2), ['run', 'stryker.config.json']);
-  assert.deepEqual(mutationPlan(['--dry-run'], env).steps[0].slice(2), [
-    'run',
-    'stryker.config.json',
-    '--dryRunOnly',
-  ]);
-});
-
-test('mutation launcher validates property controls and rejects narrow replay or scope overrides', async () => {
-  const { mutationPlan } = await launcher();
-  const env = { FC_SEED: '-2147483648', FC_NUM_RUNS: '25' };
-  assert.deepEqual(mutationPlan([], env).env, env);
-  for (const FC_NUM_RUNS of ['0', '-1', '1.5', '', '9007199254740992'])
-    assert.throws(() => mutationPlan([], { FC_NUM_RUNS }), /FC_NUM_RUNS/);
-  for (const FC_SEED of ['2147483648', '-2147483649', '1.5', '', ' 1'])
-    assert.throws(() => mutationPlan([], { FC_SEED }), /FC_SEED/);
-  for (const FC_PATH of ['', '0', '0:1'])
-    assert.throws(() => mutationPlan([], { FC_PATH }), /FC_PATH.*authoritative/);
-  for (const args of [
-    ['--mutate', 'other.mjs'],
-    ['--dry-run', '--dry-run'],
-    ['--thresholds.break', '0'],
-  ])
-    assert.throws(() => mutationPlan(args, {}), /Unsupported mutation arguments/);
 });
