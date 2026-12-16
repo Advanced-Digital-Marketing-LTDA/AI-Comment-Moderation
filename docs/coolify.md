@@ -15,7 +15,7 @@ Use the Dockerfile build pack. Astro 7.3.6 and @astrojs/node 11.1.6 prerender co
 | Build SITE_URL    | https://aicommentmoderation.com              |
 | Build SITE_COMMIT | Selected full lowercase source SHA; optional |
 
-The image starts with `node ./dist/server/entry.mjs`. Its health check uses Node fetch against /healthz; Coolify uses that image-owned check for a non-Compose Dockerfile application. A successful health response proves the Node server is responding; compare /build.json with the selected source and public file bytes separately. Runtime settings do not rebuild canonical URLs or indexing metadata. No secrets, database or persistent volume are needed. The site requires an apex-root deployment and does not support a path prefix.
+The image starts with `node ./scripts/serve.mjs`. Its health check uses Node fetch against /healthz; Coolify uses that image-owned check for a non-Compose Dockerfile application. A successful health response proves the Node server is responding; compare /build.json with the selected source and public file bytes separately. Runtime settings do not rebuild canonical URLs or indexing metadata. No secrets, database or persistent volume are needed. The site requires an apex-root deployment and does not support a path prefix.
 
 ## Release build
 
