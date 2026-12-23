@@ -1,6 +1,7 @@
 import { parseDocument } from 'yaml';
 
 const approvedActions = new Set([
+  'Advanced-Digital-Marketing-LTDA/workflows/verify-tests',
   'actions/checkout',
   'actions/setup-node',
   'actions/upload-artifact',
