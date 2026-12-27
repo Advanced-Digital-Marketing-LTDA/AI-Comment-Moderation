@@ -37,7 +37,7 @@ jobs:
       id-token: write # claude-code-action exchanges this for its App token
     env:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-      CLAUDE_CODE_EFFORT_LEVEL: xhigh
+      CLAUDE_CODE_EFFORT_LEVEL: medium
     steps:
       - name: Report missing secret
         if: env.CLAUDE_CODE_OAUTH_TOKEN == ''
