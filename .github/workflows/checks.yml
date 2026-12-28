@@ -1,5 +1,6 @@
 name: Verify source-only guide
-on: [push, pull_request]
+# Pull requests run it from review-tooling.yml, so that the review comes last.
+on: [push, workflow_call]
 permissions:
   contents: read
 jobs:
@@ -43,6 +44,7 @@ jobs:
           include-hidden-files: false
           if-no-files-found: ignore
   verify-tests:
+    needs: [check, container]
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -58,7 +60,7 @@ jobs:
       - run: npm install --global npm@11.9.0 --ignore-scripts
       - run: npm ci --ignore-scripts
       - name: Fail new and changed tests that detect nothing
-        uses: Advanced-Digital-Marketing-LTDA/workflows/verify-tests@b76bdd1dc5e39f159e51fdca3b75d7aabf674b86
+        uses: Advanced-Digital-Marketing-LTDA/workflows/verify-tests@b7c51ce179d3837abbc9ed3c3a5ab05f1aacd549
         with:
           base: origin/${{ github.base_ref }}
           tests: 'tests/*.test.mjs'

@@ -3,7 +3,14 @@ on:
   pull_request:
 permissions:
   contents: read
+# A newer push to a pull request ends its older run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
 jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
   ratchets:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -26,7 +33,9 @@ jobs:
       - run: node scripts/ratchet.mjs test --baseline "$RUNNER_TEMP/baseline.json"
       - run: node scripts/ratchet.mjs suppress --baseline "$RUNNER_TEMP/baseline.json"
       - run: node scripts/ratchet.mjs type --baseline "$RUNNER_TEMP/baseline.json"
+  # Last, because it takes the longest.
   ai-review:
+    needs: [checks, ratchets]
     # Paid. Needs the CLAUDE_CODE_OAUTH_TOKEN repository secret; skipped without it and on forks.
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
