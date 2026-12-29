@@ -27,7 +27,7 @@ test('the workflow policy detects a build-push action even with no docker push C
 test('the workflow policy rejects privileged triggers and unbounded or hidden-file evidence', async () => {
   const check = await checker();
   assert.throws(
-    () => check(workflow.replace('[push, pull_request]', '[push, pull_request_target]')),
+    () => check(workflow.replace('[push, workflow_call]', '[push, pull_request_target]')),
     /trigger/,
   );
   assert.throws(

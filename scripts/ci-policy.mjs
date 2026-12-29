@@ -21,7 +21,10 @@ export function assertVerificationWorkflow(source) {
   if (!workflow || typeof workflow !== 'object' || Array.isArray(workflow))
     throw new Error('Invalid verification workflow YAML');
   const triggers = Array.isArray(workflow.on) ? workflow.on : Object.keys(workflow.on ?? {});
-  if (!triggers.length || triggers.some((event) => !['push', 'pull_request'].includes(event)))
+  if (
+    !triggers.length ||
+    triggers.some((event) => !['push', 'pull_request', 'workflow_call'].includes(event))
+  )
     throw new Error('Unapproved verification workflow trigger');
   if (workflow.permissions?.contents !== 'read' || Object.keys(workflow.permissions).length !== 1)
     throw new Error('Verification workflow permissions must stay contents: read');
